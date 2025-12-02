@@ -19,8 +19,11 @@ def equalpress():
         display.set(result)
         # Reset the expression string for the next calculation
         expression = ""
+    except ZeroDivisionError:
+        display.set("Error: Division by zero")
+        expression = ""
     except:
-        # Handle errors like division by zero or invalid syntax
+        # Handle other errors like invalid syntax
         display.set("Error")
         expression = ""
 
